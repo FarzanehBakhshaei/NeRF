@@ -2,6 +2,7 @@ import torch
 import matplotlib.pyplot as plt
 import imageio.v3 as iio
 from ImageMLP import ImageMLP
+from PositionalEncoding import PositionalEncoder
 
 class OutputImage:
     """The image the network has to learn. Input:(x,y) -> Output:(r,g,b)"""
@@ -32,8 +33,12 @@ output = OutputImage() # 1. create the image
 coords, colors = output.training_data() # 2. get its coords and colors
 # choose the device
 device = "mps"
-model = ImageMLP().to(device)
+L = 10
+encoder = PositionalEncoder(L) # apply positional encoding
+coords = encoder.forward(coords)
 coords, colors = coords.to(device), colors.to(device)
+input_dimension = L*2+L*2+2
+model = ImageMLP(input_dim=input_dimension).to(device)
 # choosed adam as optimizer with learning rate 5e-4 like the paper to find the loss' minima
 # adam adapt the step size for each parameter
 optimizer = torch.optim.Adam(model.parameters(), lr=5e-4)
@@ -57,5 +62,5 @@ fig, (left, right) = plt.subplots(1, 2) # 1 row, 2 columns (one for each picture
 left.imshow(output.rgb)
 left.set_title("Original")
 right.imshow(learned)
-right.set_title("Learned without positional encoding")
+right.set_title(f"Learned with positional encoding\nloss {loss.item():.4f}") # :.4f shows 4 decimal
 plt.show()

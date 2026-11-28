@@ -27,6 +27,12 @@ As the model learns low frequency inputs fast and high frequency inputs slow, th
 ![Fit without positional encoding](assets/Target_vs_learned_without_PE.png)
 
 
+### Phase 3: Fitting one image with positional encoding
+Applied positional encoding before the MLP: each coordinate is mapped to sin and cos at 10 frequencies, so every pixel (x, y) becomes 42 inputs for the model to learn high-frequency details. With positional encoding loss goes down from 0.0109 to 0.0010 and fine details become visible.
+
+
+![Fit with positional encoding](assets/Target_vs_learned_with_PE.png)
+
 ## Setup
 
 ```bash

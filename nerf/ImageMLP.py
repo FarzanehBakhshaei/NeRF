@@ -5,7 +5,7 @@ class ImageMLP(nn.Module): # nn.Moule is the base class for every model and laye
         # original paper (Mildenhall et al., 2020) uses 8 layers of MLP with 256 nodes for each hidden layer
         # however I use 4 MLP layers with 256 nodes in hidden layers for this simple example
         super().__init__()
-        layers = [nn.Linear(input_dim, num_hidden_layer_nodes), nn.ReLU()] # first fully connected layer with ReLU its activision function, 2 -> 256
+        layers = [nn.Linear(input_dim, num_hidden_layer_nodes), nn.ReLU()] # first fully connected layer with ReLU as its activation function, 2 -> 256 (with PE: 42 -> 256)
         for i in range(1, num_hidden_layers): # nn.linear(in, out). layers 2nd and 3rd and 4th: 256 -> 256
             layers += [nn.Linear(num_hidden_layer_nodes, num_hidden_layer_nodes), nn.ReLU()]
 
