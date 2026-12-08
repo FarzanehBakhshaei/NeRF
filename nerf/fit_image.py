@@ -45,9 +45,9 @@ optimizer = torch.optim.Adam(model.parameters(), lr=5e-4)
 # fiting the model. training the model with one image now
 for step in range(5000):
     idx = torch.randint(0, coords.shape[0], (4096,), device=device) # creates 2^12 random integers from 0 to 800*800 on MPS
-    predicted_colors = model(coords[idx])
+    predicted_colors = model(coords[idx])   # create the network with this input
     loss = ((predicted_colors - colors[idx]) ** 2).mean() # MSE loss. (sigma ||y-ypred||^2) * 1/3N
-    loss.backward() # fills w.grad and b,grad
+    loss.backward() # fills w.grad and b,grad. loss is a torch.Tensor
     optimizer.step() # updates w and b.
     optimizer.zero_grad() # clears w.grad and b.grad
     if step % 500 == 0:
