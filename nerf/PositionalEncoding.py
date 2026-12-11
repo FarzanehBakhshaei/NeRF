@@ -5,8 +5,8 @@ class PositionalEncoder:
     """ Turns each coordinate p into (p, sin(pi * p * 2^0), cos(pi * p * 2^0), ..., 
     sin(pi * p * 2^(L-1)), cos(pi * p * 2^(L-1)))"""
 
-    def __init__(self, L):
-        self.frequencies = 2 ** torch.arange(L) * math.pi 
+    def __init__(self, L, device):
+        self.frequencies = 2 ** torch.arange(L, device=device) * math.pi 
 
     def forward(self, points):
         """ Multiply every coordinate by every frequency """

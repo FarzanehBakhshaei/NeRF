@@ -34,7 +34,7 @@ coords, colors = output.training_data() # 2. get its coords and colors
 # choose the device
 device = "mps"
 L = 10
-encoder = PositionalEncoder(L) # apply positional encoding
+encoder = PositionalEncoder(L, device) # apply positional encoding
 coords = encoder.forward(coords)
 coords, colors = coords.to(device), colors.to(device)
 input_dimension = L*2+L*2+2

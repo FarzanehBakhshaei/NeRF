@@ -56,7 +56,7 @@ X = radius * torch.cos(el) * torch.cos(az)
 Y = radius * torch.cos(el) * torch.sin(az)
 Z = radius * torch.sin(el)
 ax.plot_wireframe(X.numpy(), Y.numpy(), Z.numpy(), color="gray", alpha=0.3, lw=0.5, label="cameras dome")
-
+print("radius: ", radius)
 ax.set_aspect("equal")
 plt.gcf().canvas.manager.set_window_title("Cameras around Lego")
 ax.legend()
